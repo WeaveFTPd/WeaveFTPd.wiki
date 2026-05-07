@@ -34,6 +34,15 @@ or:
 mode: slave
 ```
 
+When `mode: slave` is active:
+
+- the `slave:` block is the role-specific block that matters
+- `slave.roots` is required
+- slave mode no longer falls back to `storage_path` for roots
+- shared top-level runtime settings such as `tls_*`, `log_*`, `debug`, and
+  `timezone` still apply
+- master-only FTP/site/plugin layout and routing settings are ignored
+
 ## Minimal Slave Config
 
 On a slave box, most of the file can stay at defaults. The parts that really
@@ -41,7 +50,7 @@ matter are:
 
 - `mode: slave`
 - the `slave:` block
-- TLS cert/key paths if you changed them from the defaults
+- shared top-level runtime settings if you changed them from the defaults
 
 Example:
 
@@ -66,10 +75,26 @@ For a pure slave install, you do **not** need to configure:
 - `sections:` structure policy
 - master-side slave routing
 - master-side daemon plugins unless that box is also acting as a master
+- `storage_path` as a fallback root path
+- `acl_base_path` for the slave daemon itself
 
 This also applies to archive storage. An archive server can just be another
 slave with its own `roots:` path. It does not need an NFS mount simply to be
 usable as an archive target.
+
+## Restart, VFS, and Remerge
+
+The master persists VFS state in `userdata/vfs.dat`.
+
+On a normal master restart, the first reconnect from a slave that already has
+cached VFS entries now reuses that cached tree instead of immediately forcing a
+full startup remerge. Later reconnects in the same runtime still use normal
+remerge behavior.
+
+If `master.remerge_checksums: true`, remerge only asks slaves for CRCs when the
+current VFS entry does not already have a stored checksum. Unchanged files with
+preserved checksum state should not be re-CRC'd just because the master was
+restarted.
 
 ## Section Directories
 

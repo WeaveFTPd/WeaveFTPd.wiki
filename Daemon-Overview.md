@@ -47,6 +47,11 @@ Important behavior:
 - stale random top-level roots are no longer auto-protected
 - restart/remerge should preserve real folder mtimes instead of stamping them
   with daemon restart time
+- the first slave reconnect after a normal master restart can reuse cached VFS
+  state instead of forcing an immediate full startup remerge
+- later slave reconnects in the same runtime still follow normal remerge rules
+- if `master.remerge_checksums: true`, remerge only refreshes CRCs for entries
+  missing a stored checksum
 
 ## Users and Groups
 
@@ -78,3 +83,8 @@ The daemon tracks:
 - zipscript release state
 
 Speedtest transfers are counted as traffic but do not affect credits.
+
+CRC/SFV verification is computed inline during normal upload/download transfers.
+That does not create an extra FTP data transfer. Successful transfer-checksum
+chatter on the control channel is suppressed; only mismatch warnings are still
+printed there.
