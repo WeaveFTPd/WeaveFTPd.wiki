@@ -42,6 +42,7 @@ Common commands include:
 - `SITE GADMIN`
 - `SITE INVITE`
 - `SITE BLOWFISH`
+- `SITE IRC`
 - `SITE NUKE`
 - `SITE NUKES`
 - `SITE UNNUKE`
@@ -134,9 +135,7 @@ Important behavior:
   `ratio 0`.
 - `SITE CHWKLYALLOTMENT` sets a weekly credit replacement amount. It replaces
   credits once per week; it is not an upload throttle.
-- `SITE CHRATIO` remains siteop-controlled for normal ratio changes. The
-  current build also allows the narrow managed-group leech path when a gadmin
-  has free `leech_slots`.
+- `SITE CHRATIO` remains siteop-controlled in the shipped ACL defaults.
 
 ## Traffic and Totals
 
@@ -163,6 +162,22 @@ siteop can inspect another user or aggregate a group's totals.
 Both manual `SITE NUKE` and automatic nukes from the autonuke plugin write to
 the same history store. `UNNUKE` also updates the same record with restore
 metadata.
+
+## Sitebot Info Helpers
+
+GoFTPd also exposes sitebot-facing info commands:
+
+- `SITE BLOWFISH [channel]`
+- `SITE IRC`
+
+Behavior:
+
+- `SITE IRC` reads the sitebot IRC connection info from `sitebot_config`.
+- `SITE BLOWFISH` shows the configured PM/channel keys.
+- If `blowfish_private_key` / `blowfish_keys` are empty in the daemon config,
+  `SITE BLOWFISH` falls back to parsing `sitebot_config`.
+- Both commands render a boxed info block in current builds instead of a plain
+  text dump.
 
 ## Command Permissions
 

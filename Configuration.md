@@ -82,6 +82,21 @@ This also applies to archive storage. An archive server can just be another
 slave with its own `roots:` path. It does not need an NFS mount simply to be
 usable as an archive target.
 
+## Sitebot Config Reuse
+
+The main daemon can read selected sitebot settings from:
+
+- `sitebot_config`
+
+Current uses:
+
+- `SITE INVITE` reads channel visibility and channel names from the sitebot
+  config.
+- `SITE IRC` reads IRC host/port/nick/password from the sitebot config.
+- `SITE BLOWFISH` uses daemon-side `blowfish_private_key` /
+  `blowfish_keys` when set, and falls back to the sitebot config when those
+  daemon-side mirrors are empty.
+
 ## Restart, VFS, and Remerge
 
 The master persists VFS state in `userdata/vfs.dat`.
