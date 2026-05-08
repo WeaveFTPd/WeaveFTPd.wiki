@@ -96,6 +96,39 @@ current VFS entry does not already have a stored checksum. Unchanged files with
 preserved checksum state should not be re-CRC'd just because the master was
 restarted.
 
+## Userfile Limits and Allowances
+
+The current daemon understands fuller userfile limit fields such as:
+
+- `LOGINS`
+- `LOGINSLOTS`
+- `MAXSIM`
+- `UPLOADSLOTS`
+- `DOWNLOADSLOTS`
+- `WKLYALLOTMENT`
+- `GROUPSLOTS`
+- `PRIMARY_GROUP`
+
+Important behavior:
+
+- `LOGINSLOTS` limits concurrent logins.
+- `MAXSIM` limits simultaneous transfers for the user.
+- `UPLOADSLOTS` and `DOWNLOADSLOTS` limit concurrent uploads/downloads.
+- `WKLYALLOTMENT` is a weekly credit replacement amount, not an upload quota.
+- `GROUPSLOTS <slots> <leech_slots>` lives on a gadmin user account and
+  controls how many users that gadmin may create, plus how many of those may
+  be leech users.
+- userfile values override the default template once written into the real user
+  file.
+
+By default, normal new users inherit these values from:
+
+- `etc/users/default.user`
+
+The bundled `goftpd` account ships from:
+
+- `etc/users/goftpd`
+
 ## Section Directories
 
 `sections:` in the main config defines the root and nested virtual directories

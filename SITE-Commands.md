@@ -19,15 +19,31 @@ Common commands include:
 - `SITE ADDUSER`
 - `SITE GADDUSER`
 - `SITE DELUSER`
+- `SITE READD`
+- `SITE RENUSER`
+- `SITE CHANGE`
 - `SITE CHPASS`
+- `SITE CHRATIO`
+- `SITE CHNUMLOGINS`
+- `SITE CHMAXSIM`
+- `SITE CHWKLYALLOTMENT`
+- `SITE CHUPLOADSLOTS`
+- `SITE CHDOWNLOADSLOTS`
+- `SITE GROUPSLOTS`
+- `SITE GROUPSIMULT`
 - `SITE ADDIP`
 - `SITE DELIP`
+- `SITE BAN`
+- `SITE UNBAN`
 - `SITE FLAGS`
 - `SITE CHGRP`
 - `SITE CHPGRP`
+- `SITE TAGLINE`
 - `SITE GADMIN`
 - `SITE INVITE`
+- `SITE BLOWFISH`
 - `SITE NUKE`
+- `SITE NUKES`
 - `SITE UNNUKE`
 - `SITE WIPE`
 - `SITE KICK`
@@ -48,6 +64,14 @@ Common commands include:
 - `SITE REQDEL`
 - `SITE REQWIPE`
 - `SITE BW`
+- `SITE ALLUP`
+- `SITE ALLDN`
+- `SITE WKUP`
+- `SITE WKDN`
+- `SITE DAYUP`
+- `SITE DAYDN`
+- `SITE MONTHUP`
+- `SITE MONTHDN`
 - `SITE SELFIP`
 
 ## Invite
@@ -80,6 +104,65 @@ Important behavior:
 
 `SITE RESCAN` checks release files against SFV data and can repair the live
 release state when the underlying files are already present.
+
+## User and Limit Commands
+
+Built-in account and limit management now includes:
+
+- `SITE CHANGE <user|group> <field> <value...>`
+- `SITE CHRATIO <user> <ratio>`
+- `SITE CHNUMLOGINS <user> <count>`
+- `SITE CHMAXSIM <user> <count>`
+- `SITE CHWKLYALLOTMENT <user> <credits>`
+- `SITE CHUPLOADSLOTS <user> <count>`
+- `SITE CHDOWNLOADSLOTS <user> <count>`
+- `SITE GROUPSLOTS <gadmin-user> <slots> [leech_slots]`
+- `SITE GROUPSIMULT <group> <count>`
+- `SITE TAGLINE [user] <text>`
+- `SITE BAN <user> [reason]`
+- `SITE UNBAN <user>`
+
+Important behavior:
+
+- `SITE GADDUSER` is the only built-in gadmin-capable account-management
+  command by default.
+- A gadmin can only use `GADDUSER` for groups they manage.
+- `SITE GROUPSLOTS` is a siteop command. It stores the allowance on the
+  gadmin user account, not on the group file.
+- `slots` means how many users that gadmin may add.
+- `leech_slots` means how many of those users may be leech users with
+  `ratio 0`.
+- `SITE CHWKLYALLOTMENT` sets a weekly credit replacement amount. It replaces
+  credits once per week; it is not an upload throttle.
+- `SITE CHRATIO` remains siteop-controlled for normal ratio changes. The
+  current build also allows the narrow managed-group leech path when a gadmin
+  has free `leech_slots`.
+
+## Traffic and Totals
+
+GoFTPd can show the raw stat lines stored in user files:
+
+- `SITE ALLUP [user|group]`
+- `SITE ALLDN [user|group]`
+- `SITE WKUP [user|group]`
+- `SITE WKDN [user|group]`
+- `SITE DAYUP [user|group]`
+- `SITE DAYDN [user|group]`
+- `SITE MONTHUP [user|group]`
+- `SITE MONTHDN [user|group]`
+
+With no argument, the command shows your own line. With a target argument, the
+siteop can inspect another user or aggregate a group's totals.
+
+## Nuke History
+
+`SITE NUKES` shows the persistent nuke history stored in:
+
+- `userdata/nukes.db`
+
+Both manual `SITE NUKE` and automatic nukes from the autonuke plugin write to
+the same history store. `UNNUKE` also updates the same record with restore
+metadata.
 
 ## Command Permissions
 
