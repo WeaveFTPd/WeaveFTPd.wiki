@@ -5,9 +5,8 @@
 Build and configure the daemon:
 
 ```bash
-go build -o goftpd ./cmd/goftpd
 ./setup.sh install
-./goftpd -config ./etc/config.yml
+./goftpd --config ./etc/config.yml
 ```
 
 Build and configure the sitebot:
@@ -16,8 +15,10 @@ Build and configure the sitebot:
 cd sitebot
 go build -o sitebot ./cmd
 cp etc/config.yml.example etc/config.yml
-./sitebot -config etc/config.yml
+./sitebot --config etc/config.yml
 ```
+
+For the full helper command list, see [Setup Helper](Setup-Helper).
 
 ## Minimal Slave Install
 
@@ -33,9 +34,9 @@ You do **not** need to set up:
 Typical slave flow:
 
 ```bash
-go build -o goftpd ./cmd/goftpd
-cp etc/config-example.yml etc/config.yml
-./goftpd -config ./etc/config.yml
+./setup.sh build
+cp etc/config-slave-example.yml etc/config-slave.yml
+./goftpd --config ./etc/config-slave.yml
 ```
 
 Minimal slave block example:
@@ -96,6 +97,46 @@ does **not** only help with first install. It also:
 - creates newly added plugin configs
 - inserts missing plugin blocks into existing configs
 - asks enable/disable questions for those missing blocks
+
+## Updating
+
+For a normal update:
+
+```bash
+./setup.sh update
+./setup.sh install
+./setup.sh build
+```
+
+`update` does a safe `git pull --ff-only`. `install` then repairs missing config
+pieces introduced by the new version, and `build` compiles the current daemon
+and sitebot binaries.
+
+More detail: [Update and Maintenance](Update-and-Maintenance)
+
+## Systemd
+
+To install or refresh Debian/Ubuntu systemd service files:
+
+```bash
+./setup.sh systemd
+```
+
+The helper can create/use a service account, write daemon and sitebot unit
+files, and optionally enable/start the services.
+
+## Account Imports
+
+Account import helpers are built in:
+
+```bash
+./setup.sh import-glftpd /glftpd
+./setup.sh import-drftpd3 /drftpd
+./setup.sh import-drftpd4 /drftpd
+```
+
+Each import stages a copy of the source data and backs up the current GoFTPd
+account files before writing converted accounts.
 
 ## TLS
 

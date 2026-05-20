@@ -1,7 +1,7 @@
-# Mediainfo Plugin
+# Zipscript Media / Sample Info
 
-The `mediainfo` plugin extracts audio and sample/video metadata after uploads
-and emits announce events for the sitebot.
+Audio and sample/video metadata are handled by the built-in zipscript module.
+There is no separate daemon `mediainfo` plugin in the current tree.
 
 ## What It Emits
 
@@ -20,20 +20,41 @@ It is especially useful for:
 
 ## Config
 
-Main config block:
+Main config blocks:
 
 ```yml
-plugins:
-  mediainfo:
+zipscript:
+  audio:
     enabled: true
-    config_file: "plugins/mediainfo/config.yml"
+    cwd_mp3_info: true
+    cwd_flac_info: true
+    stor_mp3_info: true
+    stor_flac_info: true
+  media:
+    enabled: true
+    sample_only: true
 ```
 
-Shipped settings:
+The sitebot announce plugin renders the final IRC output for the events.
 
-- [plugins/mediainfo/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/mediainfo/config.yml.dist)
+## Where To Configure It
 
-## Notes
+Use the main daemon config:
 
-This plugin is about metadata extraction and event emission. Final IRC output is
-handled by the sitebot announce layer.
+- `etc/config.yml`
+- `etc/config-example.yml`
+
+Look for:
+
+- `zipscript.audio`
+- `zipscript.media`
+
+Important config:
+
+- `zipscript.audio.sections`
+- `zipscript.audio.extensions`
+- `zipscript.audio.cwd_mp3_info` / `stor_mp3_info`
+- `zipscript.audio.cwd_flac_info` / `stor_flac_info`
+- `zipscript.media.sections`
+- `zipscript.media.sample_only`
+- `zipscript.media.video_extensions`

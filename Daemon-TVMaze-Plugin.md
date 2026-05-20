@@ -27,6 +27,12 @@ Shipped settings:
 
 - [plugins/tvmaze/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/tvmaze/config.yml.dist)
 
+Important config:
+
+- `sections`: section substring matches where daemon TVMaze lookup should run
+- `proxy`: optional HTTP/SOCKS proxy for outbound API lookups
+- `debug`: extra plugin logging
+
 ## Notes
 
 The daemon plugin writes metadata files. The separate [Sitebot TVMaze Plugin](Sitebot-TVMaze-Plugin)

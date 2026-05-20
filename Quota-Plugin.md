@@ -58,6 +58,11 @@ Each line includes:
 - sets the user to quota mode
 - clears the disabled flag if present
 
+`!quotactl pass <user> [on|off]`
+
+- forces a user to pass quota checks while enabled
+- `off` clears the force-pass override
+
 `!quotactl extend <user> <days>`
 
 - resets the user's trial timer to the given number of days
@@ -160,6 +165,7 @@ status_commands: ["top"]
 but then you should disable the built-in `Top` plugin to avoid double replies.
 
 - `!quotactl delete` disables the user; it does not remove the user file
+- `!quotactl pass` is useful for manual exceptions without editing user files
 - The plugin is sitebot-side only right now; there are no FTP `SITE QUOTA`
   commands yet
 
@@ -169,7 +175,9 @@ but then you should disable the built-in `Top` plugin to avoid double replies.
 2. `!quotactl trial testuser 7`
 3. `!quotactl extend testuser 10`
 4. `!quotactl quota testuser`
-5. `!quotactl delete testuser test reason`
+5. `!quotactl pass testuser on`
+6. `!quotactl pass testuser off`
+7. `!quotactl delete testuser test reason`
 
 That is enough to verify:
 

@@ -111,6 +111,34 @@ current VFS entry does not already have a stored checksum. Unchanged files with
 preserved checksum state should not be re-CRC'd just because the master was
 restarted.
 
+For slow background VFS cleanup, use the background remerge knobs in the
+`master:` block:
+
+```yml
+master:
+  background_remerge_interval_seconds: 21600
+  background_remerge_start_delay_seconds: 300
+  background_remerge_stagger_seconds: 60
+  background_remerge_path: "/"
+  background_remerge_roots_only: false
+  background_remerge_skip_busy_slaves: true
+```
+
+Keep `background_remerge_roots_only: false` when the goal is stale VFS cleanup,
+because stale entries are normally inside the tree, not only at the configured
+root level.
+
+On slaves, the low-impact remerge throttles are:
+
+```yml
+slave:
+  remerge_delay_ms: 10
+  remerge_pause_on_active_transfers: 1
+```
+
+`remerge_delay_ms` sleeps after each streamed directory. `remerge_pause_on_active_transfers`
+pauses the stream while that slave has at least that many active transfers.
+
 ## Userfile Limits and Allowances
 
 The current daemon understands fuller userfile limit fields such as:
@@ -180,6 +208,18 @@ plugins:
 
 The `enabled` switch lives in the main config.
 The plugin-specific file holds settings only.
+
+## Zipscript Media and Sample Info
+
+Audio and sample/video metadata are configured under the built-in `zipscript:`
+block, not through a standalone daemon `mediainfo` plugin.
+
+Relevant sections:
+
+- `zipscript.audio`
+- `zipscript.media`
+
+The announce text is still rendered by the sitebot announce layer.
 
 ## Sitebot Config
 

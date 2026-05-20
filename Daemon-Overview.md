@@ -52,6 +52,8 @@ Important behavior:
 - later slave reconnects in the same runtime still follow normal remerge rules
 - if `master.remerge_checksums: true`, remerge only refreshes CRCs for entries
   missing a stored checksum
+- optional background remerge can slowly patrol the tree to prune stale VFS
+  entries left behind by external moves/deletes
 
 ## Users and Groups
 
@@ -88,3 +90,11 @@ CRC/SFV verification is computed inline during normal upload/download transfers.
 That does not create an extra FTP data transfer. Successful transfer-checksum
 chatter on the control channel is suppressed; only mismatch warnings are still
 printed there.
+
+## Zipscript
+
+The built-in zipscript module owns SFV, ZIP, race state, status markers,
+missing-file rows, audio info, and sample/media info.
+
+Release state should come from the module metadata and current VFS contents,
+not from ad-hoc command-layer guesses.

@@ -4,8 +4,8 @@ The `pre` plugin handles PRE behavior and shared affil management.
 
 ## Commands
 
-- `SITE PRE <release> <section>`
-- `SITE ADDAFFIL <group>`
+- `SITE PRE <release> [section]`
+- `SITE ADDAFFIL <group> [predir[,predir...]] [section[,section...]] [credit_ratio]`
 - `SITE DELAFFIL <group>`
 - `SITE AFFILS`
 
@@ -25,6 +25,16 @@ This plugin uses the shared affil file:
 Its own settings live in:
 
 - [plugins/pre/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/pre/config.yml.dist)
+
+Important config:
+
+- `base`: base PRE root, normally `/PRE`
+- `sections`: destination sections allowed for `SITE PRE`
+- `dated_sections`: sections that pre into dated buckets
+- `dateddirs_config_file`: lets PRE share dated-dir behavior
+- `bw_duration` and `bw_interval_ms`: PRE bandwidth/HOF timing
+- `affils_file`, `permissions_file`, and `group_file`: shared policy files
+- `admin_flags`: flags allowed to manage affils
 
 ## Notes
 

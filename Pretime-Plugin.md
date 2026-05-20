@@ -9,6 +9,7 @@ It can query pre times from:
 
 - SQLite
 - MySQL
+- PostgreSQL
 - HTTP/JSON APIs
 
 The schema is intentionally simple. For SQL backends it only needs a release
@@ -38,6 +39,16 @@ plugins:
 Shipped settings:
 
 - [plugins/pretime/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/pretime/config.yml.dist)
+
+Important config:
+
+- `late_minutes`: window used to classify late pretime events
+- `sections`: section substring filters
+- `paths`: optional stricter path filters
+- `ignore_dirs`: helper dirs that should never trigger lookups
+- `provider_order`: lookup order across SQLite, MySQL, PostgreSQL, and API
+- `proxy`: optional HTTP/SOCKS proxy for API lookups
+- per-provider `table`, release field, and unix timestamp field settings
 
 ## Notes
 

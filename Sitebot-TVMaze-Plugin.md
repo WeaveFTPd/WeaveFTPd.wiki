@@ -8,6 +8,12 @@ The sitebot-side `TVMaze` plugin handles async TV metadata announce output.
 - performs async TVMaze lookups
 - emits `TV-INFO` lines to IRC
 
+## Config
+
+Important config:
+
+- `sections`: section substring matches for IRC-side TVMaze lookups
+
 ## Why It Is Separate
 
 The daemon-side [Daemon TVMaze Plugin](Daemon-TVMaze-Plugin) writes `.tvmaze`

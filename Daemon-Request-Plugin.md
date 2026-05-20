@@ -8,6 +8,7 @@ The daemon-side `request` plugin provides FTP request management commands and ow
 - `SITE REQUESTS`
 - `SITE REQFILL <number|release>`
 - `SITE REQFILLED <number|release>`
+- `SITE REQTOP [limit]`
 - `SITE REQDEL <number|release>`
 - `SITE REQWIPE <number|release>`
 
@@ -15,8 +16,10 @@ The daemon-side `request` plugin provides FTP request management commands and ow
 
 - creates the configured request base directory
 - stores requests as files/entries under that tree
+- stores fill counters for `REQTOP`
 - lets owners delete their own requests safely
 - lets privileged users wipe requests entirely
+- can pin request storage to a configured slave
 
 ## Config
 
@@ -32,6 +35,18 @@ plugins:
 Shipped settings:
 
 - [plugins/request/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/request/config.yml.dist)
+
+Important config:
+
+- `dir`, `reqfile`, and `fill_stats_file`: request storage paths
+- `storage_slave`: optional slave pinning for the whole request tree
+- `request_head` and `filled_head`: directory prefixes
+- `max_requests`: per-user request cap
+- `reqtop_limit`: default leaderboard size
+- `show_on_request` and `show_on_fill`: verbose reply switches
+- `do_not_create_dir_until_filled`: delay creating `REQ-*` dirs until fill time
+- `reqwipe_flags`: flags required for `SITE REQWIPE`
+- `proxy_users`: FTP users allowed to submit sitebot `-by:<irc nick>` fills
 
 ## Notes
 

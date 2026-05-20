@@ -9,7 +9,7 @@ Daemon plugins react to master-side events such as `MKDIR`, `UPLOAD`, `DELETE`,
 - [Dateddirs Plugin](Dateddirs-Plugin)
 - [Daemon TVMaze Plugin](Daemon-TVMaze-Plugin)
 - [Daemon IMDb Plugin](Daemon-IMDb-Plugin)
-- [Mediainfo Plugin](Mediainfo-Plugin)
+- [Zipscript Media / Sample Info](Mediainfo-Plugin)
 - [PRE Plugin](PRE-Plugin)
 - [Pretime Plugin](Pretime-Plugin)
 - [Releaseguard Plugin](Releaseguard-Plugin)

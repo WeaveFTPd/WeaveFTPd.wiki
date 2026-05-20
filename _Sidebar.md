@@ -1,6 +1,8 @@
 ### Core
 - [Home](Home)
 - [Installation and Setup](Installation-and-Setup)
+- [Setup Helper](Setup-Helper)
+- [Update and Maintenance](Update-and-Maintenance)
 - [Configuration](Configuration)
 - [Daemon Overview](Daemon-Overview)
 - [Daemon Plugins](Daemon-Plugins)
@@ -12,7 +14,7 @@
 - [Autonuke](Autonuke-Plugin)
 - [Dateddirs](Dateddirs-Plugin)
 - [Daemon IMDb](Daemon-IMDb-Plugin)
-- [Mediainfo](Mediainfo-Plugin)
+- [Zipscript Media](Mediainfo-Plugin)
 - [PRE](PRE-Plugin)
 - [Pretime](Pretime-Plugin)
 - [Releaseguard](Releaseguard-Plugin)

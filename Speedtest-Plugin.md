@@ -35,3 +35,9 @@ plugins:
 Shipped settings:
 
 - [plugins/speedtest/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/speedtest/config.yml.dist)
+
+Important config:
+
+- `dir`: virtual speedtest root
+- `files_mb`: sparse test-file sizes to create
+- `debug`: extra plugin logging

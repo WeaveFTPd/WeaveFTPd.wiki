@@ -9,6 +9,8 @@ normal nuke actions to releases that clearly fail policy.
 - incomplete releases
 - half-empty releases
 - banned-name releases
+- allowed-name policy failures
+- old nuked releases that should be wiped later
 
 ## How It Works
 
@@ -30,6 +32,17 @@ plugins:
 Shipped settings:
 
 - [plugins/autonuke/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/autonuke/config.yml.dist)
+
+Important config areas:
+
+- FTP login used to run normal `SITE NUKE` / `SITE WIPE`
+- `state_dir`, which stores warning locks and `history.jsonl`
+- `sections`, using normal paths or dated tokens such as `MMDD`
+- `approval_markers`, which keep approved releases out of autonuke
+- `empty`, `half_empty`, `incomplete`, `banned`, and `allowed` policy blocks
+- `delete_nukes`, which can wipe old nuked releases after a delay
+- `check_complete_dir`, which treats a `complete` marker directory as approved
+- `user_exclude`, which removes service users from nuke announce output
 
 ## Notes
 

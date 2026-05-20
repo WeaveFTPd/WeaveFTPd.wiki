@@ -31,6 +31,10 @@ commands directly.
   mapping.
 - Slow or networked work should use async emit patterns rather than blocking
   `OnEvent`.
+- The Request plugin includes `!reqtop`; the fill data is stored by the daemon
+  request plugin, not by IRC text files.
+- The Free plugin can group mounted roots by virtual `mount_paths`, which is
+  useful for `/ARCHiVE` mounted disks.
 
 ## Development
 

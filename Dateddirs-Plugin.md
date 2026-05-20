@@ -31,6 +31,15 @@ Shipped settings:
 
 - [plugins/dateddirs/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/dateddirs/config.yml.dist)
 
+Important config:
+
+- `sections`: section names that should get dated buckets
+- `format`: date format using tokens such as `MM`, `DD`, `YY`, `YYYY`, `WW`
+- `today_symlink`: creates helper links such as `!Today_MP3`
+- `symlink_prefix`: controls the helper link prefix
+- `readonly_after_minutes`: makes older buckets read-only; set `0` to disable
+  the read-only chmod entirely
+
 ## Notes
 
 The configured sections here also count as structure the master keeps alive,

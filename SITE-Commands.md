@@ -23,12 +23,6 @@ Common commands include:
 - `SITE RENUSER`
 - `SITE CHANGE`
 - `SITE CHPASS`
-- `SITE CHRATIO`
-- `SITE CHNUMLOGINS`
-- `SITE CHMAXSIM`
-- `SITE CHWKLYALLOTMENT`
-- `SITE CHUPLOADSLOTS`
-- `SITE CHDOWNLOADSLOTS`
 - `SITE GROUPSLOTS`
 - `SITE GROUPSIMULT`
 - `SITE ADDIP`
@@ -62,6 +56,7 @@ Common commands include:
 - `SITE REQUESTS`
 - `SITE REQFILL`
 - `SITE REQFILLED`
+- `SITE REQTOP`
 - `SITE REQDEL`
 - `SITE REQWIPE`
 - `SITE BW`
@@ -111,17 +106,35 @@ release state when the underlying files are already present.
 Built-in account and limit management now includes:
 
 - `SITE CHANGE <user|group> <field> <value...>`
-- `SITE CHRATIO <user> <ratio>`
-- `SITE CHNUMLOGINS <user> <count>`
-- `SITE CHMAXSIM <user> <count>`
-- `SITE CHWKLYALLOTMENT <user> <credits>`
-- `SITE CHUPLOADSLOTS <user> <count>`
-- `SITE CHDOWNLOADSLOTS <user> <count>`
 - `SITE GROUPSLOTS <gadmin-user> <slots> [leech_slots]`
 - `SITE GROUPSIMULT <group> <count>`
 - `SITE TAGLINE [user] <text>`
 - `SITE BAN <user> [reason]`
 - `SITE UNBAN <user>`
+
+Canonical `SITE CHANGE` fields:
+
+- `RATIO`
+- `NUM_LOGINS`
+- `MAX_SIM`
+- `WKLY_ALLOTMENT`
+- `UPLOADSLOTS`
+- `DOWNLOADSLOTS`
+- `GROUP_SLOTS`
+- `GROUP_SIMULT`
+- `TAGLINE`
+
+Examples:
+
+```ftp
+SITE CHANGE SomeUser NUM_LOGINS 5
+SITE CHANGE SomeUser MAX_SIM 3
+SITE CHANGE SomeUser WKLY_ALLOTMENT 100000
+SITE CHANGE SomeUser TAGLINE your text here
+```
+
+Older `CH*` wrapper commands may still exist for compatibility and ACL
+control, but `SITE CHANGE` is the clearer form to document and teach.
 
 Important behavior:
 
@@ -133,9 +146,9 @@ Important behavior:
 - `slots` means how many users that gadmin may add.
 - `leech_slots` means how many of those users may be leech users with
   `ratio 0`.
-- `SITE CHWKLYALLOTMENT` sets a weekly credit replacement amount. It replaces
+- `WKLY_ALLOTMENT` sets a weekly credit replacement amount. It replaces
   credits once per week; it is not an upload throttle.
-- `SITE CHRATIO` remains siteop-controlled in the shipped ACL defaults.
+- Ratio changes remain siteop-controlled in the shipped ACL defaults.
 
 ## Traffic and Totals
 

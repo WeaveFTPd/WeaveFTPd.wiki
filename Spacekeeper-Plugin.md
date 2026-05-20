@@ -13,6 +13,8 @@ Each rule watches a specific source slave and a set of virtual FTP paths.
 When that slave drops below its configured trigger threshold, spacekeeper picks
 the oldest safe release candidate from those paths.
 
+Rules use virtual FTP paths, not disk paths.
+
 ## Archive Model
 
 Archive jobs can:
@@ -28,6 +30,15 @@ and let `spacekeeper` move releases there.
 
 If `target_slaves` is set on a rule, spacekeeper chooses from that explicit
 archive pool instead of relying on normal upload routing.
+
+For mounted archive tiers, use `watch_mount_path` to decide which virtual mount
+the free-space threshold applies to, for example `/`, `/ARCHiVE`, or `/OFFSITE`.
+
+Spacekeeper can also model a three-step archive chain:
+
+- live site `/` archives into `/ARCHiVE`
+- local archive `/ARCHiVE` archives into `/OFFSITE`
+- offsite `/OFFSITE` deletes oldest releases when it gets low
 
 ## Safety Guards
 
@@ -51,6 +62,25 @@ plugins:
 Shipped settings:
 
 - [plugins/spacekeeper/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/spacekeeper/config.yml.dist)
+
+Common rule knobs:
+
+- `action`
+- `slave`
+- `watch_mount_path`
+- `paths`
+- `destination`
+- `destination_dated`
+- `destination_date_format`
+- `target_slaves`
+- `trigger_free_gb`
+- `target_free_gb`
+- `incoming_disk_threshold_min_gb`
+- `incoming_disk_threshold_target_gb`
+- `min_age_seconds`
+- `skip_incomplete`
+- `skip_active_races`
+- `max_actions_per_cycle`
 
 ## Notes
 

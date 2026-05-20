@@ -34,6 +34,12 @@ Shipped settings:
 
 - [plugins/imdb/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/imdb/config.yml.dist)
 
+Important config:
+
+- `sections`: section substring matches where daemon IMDb lookup should run
+- `proxy`: optional HTTP/SOCKS proxy for outbound API lookups
+- `debug`: extra plugin logging
+
 ## Notes
 
 The daemon plugin writes metadata files. The separate [Sitebot IMDb Plugin](Sitebot-IMDb-Plugin)

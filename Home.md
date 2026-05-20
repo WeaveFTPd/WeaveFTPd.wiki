@@ -9,6 +9,8 @@ you can find the part you actually need without digging through one long file.
 ## Start Here
 
 - [Installation and Setup](Installation-and-Setup)
+- [Setup Helper](Setup-Helper)
+- [Update and Maintenance](Update-and-Maintenance)
 - [Configuration](Configuration)
 - [Daemon Overview](Daemon-Overview)
 - [Daemon Plugins](Daemon-Plugins)
@@ -21,7 +23,7 @@ you can find the part you actually need without digging through one long file.
 - [Autonuke Plugin](Autonuke-Plugin)
 - [Dateddirs Plugin](Dateddirs-Plugin)
 - [Daemon IMDb Plugin](Daemon-IMDb-Plugin)
-- [Mediainfo Plugin](Mediainfo-Plugin)
+- [Zipscript Media / Sample Info](Mediainfo-Plugin)
 - [PRE Plugin](PRE-Plugin)
 - [Pretime Plugin](Pretime-Plugin)
 - [Releaseguard Plugin](Releaseguard-Plugin)

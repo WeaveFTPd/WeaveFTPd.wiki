@@ -32,6 +32,16 @@ Shipped settings:
 
 - [plugins/slowkick/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/slowkick/config.yml.dist)
 
+Important config:
+
+- `monitor_uploads` and `monitor_downloads`
+- `min_upload_speed_kbps` and `min_download_speed_kbps`
+- `verify_upload_seconds` and `verify_download_seconds`
+- `min_users_online`
+- `exclude_users`, `exclude_groups`, `exclude_paths`, `exclude_extensions`
+- `announce_kick`
+- `tempban_after_kick` and `tempban_seconds`
+
 ## Notes
 
 Slow warnings and kicks can be routed to staff channels through the sitebot

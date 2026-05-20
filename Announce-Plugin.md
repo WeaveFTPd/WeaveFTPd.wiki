@@ -13,9 +13,14 @@ The `Announce` plugin is the sitebot's main event formatter.
 - `PRE`
 - `PREBW`
 - `PRETiME`
+- `AUDIOINFO` / `MEDIAINFO`
+- `REQUESTS`
+- `RELEASEGUARD`
+- `SLAVEAUTH`
 - login failures
 - speedtest events
 - slowkick staff notices
+- custom FIFO events
 
 ## Theme And Routing
 
@@ -31,7 +36,20 @@ It reads templates from the configured theme file and routes output by:
 Shipped example config lives in:
 
 - [sitebot/etc/config.yml.example](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/sitebot/etc/config.yml.example)
+- [sitebot/plugins/announce/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/sitebot/plugins/announce/config.yml.dist)
 - [sitebot/etc/templates/pzsng.theme](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/sitebot/etc/templates/pzsng.theme)
+
+Important config:
+
+- `default_channel`: fallback route
+- `theme_file`: template file, usually `pzsng.theme` or `drftpd.theme`
+- `type_routes`: explicit route per output type
+- `loginfail_cooldown_seconds`: reduces repeated login-fail spam
+- `pretime.mode`: `newline` for a separate PRETiME line, `inline` to hold NEW
+  briefly and emit one decorated NEW line
+
+Custom external FIFO events can set `data.announce_type` and `data.template`
+so `type_routes` and theme keys decide where and how the line is posted.
 
 ## Notes
 
