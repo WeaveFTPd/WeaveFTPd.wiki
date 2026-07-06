@@ -1,6 +1,6 @@
-# GoFTPd Wiki
+# WeaveFTPd Wiki
 
-Welcome to the GoFTPd wiki.
+Welcome to the WeaveFTPd wiki.
 
 This wiki is meant to be a cleaner, more navigable companion to the main
 README. It is split into daemon, sitebot, plugin, and operator-facing pages so
@@ -53,9 +53,9 @@ you can find the part you actually need without digging through one long file.
 - [AdminCommander Plugin](AdminCommander-Plugin)
 - [Control Plugin](Control-Plugin)
 
-## What GoFTPd Is
+## What WeaveFTPd Is
 
-GoFTPd is a distributed FTP daemon with:
+WeaveFTPd is a distributed FTP daemon with:
 
 - master/slave architecture
 - virtual filesystem routing

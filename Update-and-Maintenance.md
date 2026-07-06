@@ -41,7 +41,7 @@ Restart the daemon and sitebot however you run them. With the helper-installed
 systemd services, that usually means:
 
 ```bash
-sudo systemctl restart goftpd
+sudo systemctl restart weaveftpd
 sudo systemctl restart gositebot
 ```
 

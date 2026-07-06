@@ -32,7 +32,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/imdb/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/imdb/config.yml.dist)
+- [plugins/imdb/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/imdb/config.yml.dist)
 
 Important config:
 

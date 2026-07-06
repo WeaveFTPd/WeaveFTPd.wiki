@@ -20,7 +20,7 @@ Key sections:
 
 ## Master and Slave
 
-GoFTPd uses one config format for both roles.
+WeaveFTPd uses one config format for both roles.
 
 The active role is selected with:
 
@@ -168,9 +168,9 @@ By default, normal new users inherit these values from:
 
 - `etc/users/default.user`
 
-The bundled `goftpd` account ships from:
+The bundled `weaveftpd` account ships from:
 
-- `etc/users/goftpd`
+- `etc/users/weaveftpd`
 
 ## Section Directories
 
@@ -239,7 +239,7 @@ A pure slave install normally does not need a sitebot at all.
 
 ## Config Validation
 
-GoFTPd now validates the important configs more strictly:
+WeaveFTPd now validates the important configs more strictly:
 
 - `etc/config.yml`
 - `etc/permissions.yml`

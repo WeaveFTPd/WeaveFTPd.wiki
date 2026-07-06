@@ -1,6 +1,6 @@
 # SITE Commands
 
-GoFTPd exposes a broad set of `SITE` commands for user, group, release, and admin workflows.
+WeaveFTPd exposes a broad set of `SITE` commands for user, group, release, and admin workflows.
 
 ## Examples
 
@@ -152,7 +152,7 @@ Important behavior:
 
 ## Traffic and Totals
 
-GoFTPd can show the raw stat lines stored in user files:
+WeaveFTPd can show the raw stat lines stored in user files:
 
 - `SITE ALLUP [user|group]`
 - `SITE ALLDN [user|group]`
@@ -178,7 +178,7 @@ metadata.
 
 ## Sitebot Info Helpers
 
-GoFTPd also exposes sitebot-facing info commands:
+WeaveFTPd also exposes sitebot-facing info commands:
 
 - `SITE BLOWFISH [channel]`
 - `SITE IRC`

@@ -15,7 +15,7 @@ It can also auto-announce top output on a schedule, depending on config.
 
 Important config:
 
-- `users_dir`: GoFTPd userfile directory
+- `users_dir`: WeaveFTPd userfile directory
 - `channels`
 - `reply_target`
 - `default_count` and `max_count`

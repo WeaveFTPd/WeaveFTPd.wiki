@@ -2,7 +2,7 @@
 
 ## Architecture
 
-GoFTPd is built around a master/slave model.
+WeaveFTPd is built around a master/slave model.
 
 ### Master
 
@@ -57,7 +57,7 @@ Important behavior:
 
 ## Users and Groups
 
-GoFTPd uses:
+WeaveFTPd uses:
 
 - `etc/passwd`
 - `etc/group`

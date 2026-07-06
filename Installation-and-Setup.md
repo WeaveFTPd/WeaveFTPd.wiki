@@ -6,7 +6,7 @@ Build and configure the daemon:
 
 ```bash
 ./setup.sh install
-./goftpd --config ./etc/config.yml
+./weaveftpd --config ./etc/config.yml
 ```
 
 Build and configure the sitebot:
@@ -36,7 +36,7 @@ Typical slave flow:
 ```bash
 ./setup.sh build
 cp etc/config-slave-example.yml etc/config-slave.yml
-./goftpd --config ./etc/config-slave.yml
+./weaveftpd --config ./etc/config-slave.yml
 ```
 
 Minimal slave block example:
@@ -64,7 +64,7 @@ Practical note:
 - only enable slave-local pieces you actually need
 
 For an archive box, the same rule applies. You do not need an NFS mount just
-to make archive storage usable. A normal GoFTPd slave with its own local
+to make archive storage usable. A normal WeaveFTPd slave with its own local
 `roots:` path is enough.
 
 ## Using `setup.sh`
@@ -135,7 +135,7 @@ Account import helpers are built in:
 ./setup.sh import-drftpd4 /drftpd
 ```
 
-Each import stages a copy of the source data and backs up the current GoFTPd
+Each import stages a copy of the source data and backs up the current WeaveFTPd
 account files before writing converted accounts.
 
 ## TLS

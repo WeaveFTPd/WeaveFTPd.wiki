@@ -1,6 +1,6 @@
 # Quota Plugin
 
-The `Quota` sitebot plugin tracks trial and quota users from GoFTPd user files
+The `Quota` sitebot plugin tracks trial and quota users from WeaveFTPd user files
 and lets staff manage them from IRC.
 
 It is inspired by the old fin-bot workflow, but without the old `!df` / free
@@ -8,7 +8,7 @@ space command set.
 
 ## What It Does
 
-- Reads GoFTPd user files from `etc/users`
+- Reads WeaveFTPd user files from `etc/users`
 - Tracks users in one of three states:
   - `trial`
   - `quota`
@@ -89,7 +89,7 @@ kick `SomeNick` from configured IRC channels.
 
 The shipped example lives at:
 
-- [`sitebot/plugins/quota/config.yml.dist`](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/sitebot/plugins/quota/config.yml.dist)
+- [`sitebot/plugins/quota/config.yml.dist`](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/plugins/quota/config.yml.dist)
 
 Example:
 
@@ -102,13 +102,13 @@ status_commands: ["quota"]
 staff_command: "quotactl"
 
 reply_target: "channel"
-channels: ["#goftpd-chat"]
-staff_channels: ["#goftpd-staff"]
+channels: ["#weaveftpd-chat"]
+staff_channels: ["#weaveftpd-staff"]
 staff_hosts: []
 staff_users: []
 
 included_groups: []
-skip_users: ["default.user", "glftpd", "goftpd", "NUKEBOT"]
+skip_users: ["default.user", "glftpd", "weaveftpd", "NUKEBOT"]
 
 scan_interval_seconds: 300
 
@@ -130,7 +130,7 @@ kick_channels: []
 
 Enable it in:
 
-- [`sitebot/etc/config.yml.example`](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/sitebot/etc/config.yml.example)
+- [`sitebot/etc/config.yml.example`](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/etc/config.yml.example)
 
 Example:
 
@@ -147,7 +147,7 @@ plugins:
 
 The plugin uses flag `6` as the disabled marker.
 
-GoFTPd now treats that as a real disabled account and rejects login with:
+WeaveFTPd now treats that as a real disabled account and rejects login with:
 
 - `530 Account disabled.`
 

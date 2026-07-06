@@ -3,7 +3,7 @@
 `setup.sh` is the operator helper for installing, updating, building, importing
 accounts, creating certificates, and installing systemd services.
 
-Run it from the GoFTPd repository root.
+Run it from the WeaveFTPd repository root.
 
 ## Commands
 
@@ -66,7 +66,7 @@ you really want to run a bot on that host:
 
 ```bash
 cp etc/config-slave-example.yml etc/config-slave.yml
-./goftpd --config etc/config-slave.yml
+./weaveftpd --config etc/config-slave.yml
 ```
 
 The important slave settings are:

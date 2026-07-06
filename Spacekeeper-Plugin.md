@@ -23,7 +23,7 @@ Archive jobs can:
 - move to another archive slave
 - free room on archive targets by deleting older archived releases first
 
-That means an archive target can be a normal GoFTPd slave. You do not need to
+That means an archive target can be a normal WeaveFTPd slave. You do not need to
 mount archive storage over NFS just to make cross-slave archive moves work.
 Install the archive box as a slave, point `roots:` at its local archive path,
 and let `spacekeeper` move releases there.
@@ -61,7 +61,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/spacekeeper/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/spacekeeper/config.yml.dist)
+- [plugins/spacekeeper/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/spacekeeper/config.yml.dist)
 
 Common rule knobs:
 

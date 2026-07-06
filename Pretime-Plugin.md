@@ -38,7 +38,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/pretime/config.yml.dist](https://github.com/Bl4DiEDiEBL4/GoFTPd/blob/main/plugins/pretime/config.yml.dist)
+- [plugins/pretime/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/pretime/config.yml.dist)
 
 Important config:
 
