@@ -3,6 +3,7 @@
 - [Installation and Setup](Installation-and-Setup)
 - [Setup Helper](Setup-Helper)
 - [Update and Maintenance](Update-and-Maintenance)
+- [Docker](Docker)
 - [Configuration](Configuration)
 - [Daemon Overview](Daemon-Overview)
 - [Daemon Plugins](Daemon-Plugins)
