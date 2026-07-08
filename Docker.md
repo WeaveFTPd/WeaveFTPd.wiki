@@ -4,11 +4,19 @@ Docker support is optional. You do not need a registry when you build and run
 from a local checkout on each machine. A registry is useful when slave boxes
 should pull the exact same image without keeping the source tree around.
 
-The repository includes:
+For real installs, start with the deploy pack:
 
-- `Dockerfile`
-- `docker-compose.yml`
-- `.dockerignore`
+```bash
+cd docker/deploy
+```
+
+It contains:
+
+- `master-sitebot.compose.yml` - master machine services
+- `slave.compose.yml` - remote slave machine service
+- `init.sh` - creates runtime config/data directories
+- `master.env.example`
+- `slave.env.example`
 
 The `Dockerfile` has two build targets:
 
@@ -28,7 +36,86 @@ The compose file uses host networking. That is intentional for FTP:
 This setup is meant for Linux servers. Docker Desktop on Windows/macOS does not
 behave the same way for host networking and FTP passive ports.
 
-## Prepare Configs
+## Master Machine
+
+Initialize runtime files:
+
+```bash
+./init.sh master
+```
+
+Edit:
+
+```text
+runtime/master/etc/config.yml
+runtime/master/sitebot/etc/config.yml
+master.env
+```
+
+Start master + sitebot:
+
+```bash
+docker compose --env-file master.env -f master-sitebot.compose.yml up -d master sitebot
+docker compose --env-file master.env -f master-sitebot.compose.yml logs -f master sitebot
+```
+
+If the same machine should also be a storage slave:
+
+```bash
+docker compose --env-file master.env -f master-sitebot.compose.yml --profile local-slave up -d
+docker compose --env-file master.env -f master-sitebot.compose.yml logs -f master sitebot local-slave
+```
+
+The local slave config is:
+
+```text
+runtime/master/etc/config-slave-local.yml
+```
+
+It connects to `127.0.0.1:1099` because the containers use host networking.
+
+## Remote Slave Machine
+
+Initialize runtime files:
+
+```bash
+MASTER_HOST="203.0.113.10" SLAVE_NAME="SLAVE1" ./init.sh slave
+```
+
+Edit:
+
+```text
+runtime/slave/etc/config.yml
+slave.env
+```
+
+Start the slave:
+
+```bash
+docker compose --env-file slave.env -f slave.compose.yml up -d slave
+docker compose --env-file slave.env -f slave.compose.yml logs -f slave
+```
+
+## FIFO And Sitebot
+
+The sitebot should run on the master machine. It reads daemon events from a
+local FIFO:
+
+```text
+/app/etc/weaveftpd.sitebot.fifo
+```
+
+Separate master and sitebot containers are fine because both mount:
+
+```text
+runtime/master/etc:/app/etc
+```
+
+Remote slaves do not need the FIFO and do not need the sitebot. Do not put the
+sitebot on a different machine unless you also add a network event transport; a
+POSIX FIFO is local filesystem IPC.
+
+## Manual Config Notes
 
 Create normal runtime configs on the host:
 
