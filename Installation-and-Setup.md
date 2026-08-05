@@ -48,6 +48,9 @@ slave:
   name: "SLAVE1"
   master_host: "203.0.113.10"
   master_port: 1099
+  master_ca_cert: "./etc/certs/master-ca.crt"
+  client_cert: "./etc/certs/slave-SLAVE1.crt"
+  client_key: "./etc/certs/slave-SLAVE1.key"
   roots:
     - "/glftpd/site"
   pasv_port_min: 30000
@@ -56,9 +59,20 @@ slave:
   timeout: 60
 ```
 
-Practical note:
+Every slave must authenticate with mTLS or a per-slave source mask. For mTLS,
+run `./setup.sh slavecert SLAVE1` on the master and configure the three paths
+shown above. For mask authentication, leave those paths empty and run this as
+a siteop before starting the slave:
 
-- keep the same TLS cert/key pair style the master expects
+```ftp
+SITE SLAVE SLAVE1 ADDMASK 198.51.100.25/32
+```
+
+See [Master-Slave Authentication](Master-Slave-Authentication) for the full
+setup and upgrade checklist.
+
+Practical notes:
+
 - point `roots:` at the real storage paths on that slave
 - leave sitebot config alone on a pure slave install
 - only enable slave-local pieces you actually need
@@ -77,7 +91,7 @@ It can:
 - create daemon and sitebot configs
 - copy missing plugin `config.yml` files from `.dist` templates
 - ask whether to enable daemon and sitebot plugins
-- generate TLS certificates
+- generate the master CA/server certificate and per-slave identities
 - repair missing plugin blocks when you rerun it later
 - update renamed plugin paths such as `slowupkick` -> `slowkick`
 
@@ -140,6 +154,8 @@ account files before writing converted accounts.
 
 ## TLS
 
+Client-facing FTP TLS uses the top-level settings:
+
 When TLS is enabled in the daemon config, use:
 
 ```yml
@@ -153,6 +169,10 @@ tls_exempt_users: []
 
 `require_tls_control` and `require_tls_data` are what actually force secure
 logins and data transfers.
+
+Master/slave control authentication is separate. Use
+`master.slave_ca_cert` plus the slave's `master_ca_cert`, `client_cert`, and
+`client_key`, or register a per-slave source mask.
 
 ## Cleanup / Fresh Start
 

@@ -5,6 +5,7 @@
 - [Update and Maintenance](Update-and-Maintenance)
 - [Docker](Docker)
 - [Configuration](Configuration)
+- [Master-Slave Authentication](Master-Slave-Authentication)
 - [Daemon Overview](Daemon-Overview)
 - [Daemon Plugins](Daemon-Plugins)
 - [SITE Commands](SITE-Commands)

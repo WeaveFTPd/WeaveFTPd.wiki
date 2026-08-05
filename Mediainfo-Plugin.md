@@ -26,6 +26,8 @@ Main config blocks:
 zipscript:
   audio:
     enabled: true
+    sections: ["MP3", "FLAC"]
+    create_m3u: true
     cwd_mp3_info: true
     cwd_flac_info: true
     stor_mp3_info: true
@@ -36,6 +38,10 @@ zipscript:
 ```
 
 The sitebot announce plugin renders the final IRC output for the events.
+
+When `create_m3u` is enabled, a completed MP3 or FLAC release gets a
+`<release>.m3u` generated from audio filenames listed in its SFV. Existing
+playlists are preserved.
 
 ## Where To Configure It
 
@@ -53,6 +59,7 @@ Important config:
 
 - `zipscript.audio.sections`
 - `zipscript.audio.extensions`
+- `zipscript.audio.create_m3u`
 - `zipscript.audio.cwd_mp3_info` / `stor_mp3_info`
 - `zipscript.audio.cwd_flac_info` / `stor_flac_info`
 - `zipscript.media.sections`

@@ -61,6 +61,9 @@ slave:
   name: "SLAVE1"
   master_host: "203.0.113.10"
   master_port: 1099
+  master_ca_cert: "./etc/certs/master-ca.crt"
+  client_cert: "./etc/certs/slave-SLAVE1.crt"
+  client_key: "./etc/certs/slave-SLAVE1.key"
   roots:
     - "/glftpd/site"
   pasv_port_min: 30000
@@ -81,6 +84,21 @@ For a pure slave install, you do **not** need to configure:
 This also applies to archive storage. An archive server can just be another
 slave with its own `roots:` path. It does not need an NFS mount simply to be
 usable as an archive target.
+
+## Slave Authentication
+
+Slave control connections fail closed. Choose mTLS or per-slave masks before
+starting a slave. The main master settings are:
+
+```yml
+master:
+  slave_ca_cert: "./etc/certs/ca.crt"
+  slave_masks_file: "etc/slave_masks.txt"
+```
+
+When `slave_ca_cert` is configured, every slave needs a valid client
+certificate. Without it, every slave name needs at least one persisted source
+mask. See [Master-Slave Authentication](Master-Slave-Authentication).
 
 ## Sitebot Config Reuse
 
@@ -219,6 +237,10 @@ Relevant sections:
 - `zipscript.audio`
 - `zipscript.media`
 
+With `zipscript.audio.create_m3u: true`, WeaveFTPd generates
+`<release>.m3u` from SFV entries for both MP3 and FLAC releases unless a
+playlist already exists.
+
 The announce text is still rendered by the sitebot announce layer.
 
 ## Sitebot Config
@@ -234,6 +256,15 @@ This covers:
 - FiSH / DH1080 encryption
 - sitebot plugin enable list
 - sitebot plugin config file references
+
+IRC TLS verification is controlled under `irc:`:
+
+```yml
+irc:
+  ssl: true
+  tls_verify: "strict"  # strict, custom, or insecure
+  tls_ca_cert: ""       # required with custom
+```
 
 A pure slave install normally does not need a sitebot at all.
 

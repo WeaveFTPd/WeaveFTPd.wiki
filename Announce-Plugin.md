@@ -19,7 +19,7 @@ The `Announce` plugin is the sitebot's main event formatter.
 - `SLAVEAUTH`
 - login failures
 - speedtest events
-- slowkick staff notices
+- `SLOWUPLOADKICK` / `SLOWDOWNLOADKICK` staff notices
 - custom FIFO events
 
 ## Theme And Routing

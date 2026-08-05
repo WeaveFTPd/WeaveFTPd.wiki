@@ -69,6 +69,10 @@ Common commands include:
 - `SITE MONTHUP`
 - `SITE MONTHDN`
 - `SITE SELFIP`
+- `SITE SLAVE MASKS`
+- `SITE SLAVE <name> MASKS`
+- `SITE SLAVE <name> ADDMASK <ip|cidr|wildcard>`
+- `SITE SLAVE <name> DELMASK <ip|cidr|wildcard>`
 
 ## Invite
 
@@ -85,6 +89,12 @@ There is also slave-auth ban visibility and management:
 - `SITE SLAVEBANS`
 - `SITE SLAVEBAN <ip|cidr>`
 - `SITE SLAVEUNBAN <ip|cidr>`
+- `SITE SLAVECLEARBAN <ip|cidr>`
+
+When master/slave mTLS is disabled, use the `SITE SLAVE` commands to manage
+the persistent source masks that authenticate each claimed slave name. These
+masks are different from the global allowlist and temporary/persistent bans.
+See [Master-Slave Authentication](Master-Slave-Authentication).
 
 ## Remerge and Rescan
 

@@ -1,8 +1,8 @@
 # Docker
 
-Docker support is optional. You do not need a registry when you build and run
-from a local checkout on each machine. A registry is useful when slave boxes
-should pull the exact same image without keeping the source tree around.
+Docker support is optional. Build the images from a local checkout on each
+machine, then run the master, slave, and sitebot containers from those local
+images.
 
 For real installs, start with the deploy pack:
 
@@ -73,6 +73,8 @@ runtime/master/etc/config-slave-local.yml
 ```
 
 It connects to `127.0.0.1:1099` because the containers use host networking.
+`init.sh master` also creates a `LOCAL 127.0.0.1` source mask so the local
+slave can authenticate without an extra SITE command.
 
 ## Remote Slave Machine
 
@@ -88,6 +90,18 @@ Edit:
 runtime/slave/etc/config.yml
 slave.env
 ```
+
+Before starting a mask-authenticated remote slave, register its source address
+on the master:
+
+```ftp
+SITE SLAVE SLAVE1 ADDMASK 203.0.113.20/32
+```
+
+For mTLS, generate a client identity with `./setup.sh slavecert SLAVE1`, copy
+the master CA and that slave's certificate/key into
+`runtime/slave/etc/certs`, and configure the three certificate paths in the
+slave config. See [Master-Slave Authentication](Master-Slave-Authentication).
 
 Start the slave:
 
@@ -194,38 +208,6 @@ user and set:
 export WEAVEFTPD_UID="$(id -u)"
 export WEAVEFTPD_GID="$(id -g)"
 docker compose up -d master
-```
-
-## Registry
-
-No registry is needed for one machine, or when every machine builds from the
-same checkout.
-
-Use a registry when you want:
-
-- one CI/build box to produce images
-- multiple slave machines to pull those exact images
-- easy rollback by image tag
-
-Example with GitHub Container Registry:
-
-```bash
-export WEAVEFTPD_IMAGE="ghcr.io/bl4diediebl4/weaveftpd:dev"
-export WEAVEFTPD_SITEBOT_IMAGE="ghcr.io/bl4diediebl4/weaveftpd-sitebot:dev"
-
-echo "$GHCR_TOKEN" | docker login ghcr.io -u Bl4DiEDiEBL4 --password-stdin
-docker compose build master sitebot
-docker compose push master sitebot
-```
-
-On another host:
-
-```bash
-export WEAVEFTPD_IMAGE="ghcr.io/bl4diediebl4/weaveftpd:dev"
-export WEAVEFTPD_SITEBOT_IMAGE="ghcr.io/bl4diediebl4/weaveftpd-sitebot:dev"
-
-docker compose pull
-docker compose --profile slave up -d slave
 ```
 
 Keep real configs, certs, user files, logs, and site data mounted from the host.

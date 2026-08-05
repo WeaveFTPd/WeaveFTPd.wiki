@@ -12,6 +12,7 @@ Run it from the WeaveFTPd repository root.
 ./setup.sh build
 ./setup.sh update
 ./setup.sh certs "My Site"
+./setup.sh slavecert SLAVE1
 ./setup.sh systemd
 ./setup.sh import-glftpd /glftpd
 ./setup.sh import-drftpd3 /drftpd
@@ -27,7 +28,8 @@ Run it from the WeaveFTPd repository root.
   systemd setup.
 - `build` compiles the daemon and sitebot without changing config files.
 - `update` runs `git pull --ff-only` from the repository root.
-- `certs` creates CA, server, and slave TLS certificates in `etc/certs`.
+- `certs` creates the master CA and server TLS certificate in `etc/certs`.
+- `slavecert` issues a separate client certificate/key for one slave name.
 - `systemd` installs or refreshes Debian/Ubuntu-friendly service units for the
   daemon and optional sitebot.
 - `import-glftpd` imports users/groups from a glFTPD tree.
@@ -75,9 +77,14 @@ The important slave settings are:
 - `slave.name`
 - `slave.master_host`
 - `slave.master_port`
+- `slave.master_ca_cert`, `slave.client_cert`, and `slave.client_key` for mTLS
 - `slave.roots`
 - `slave.bind_ip`
 - passive port range
+
+If mTLS is not configured, register a source mask for the slave name on the
+master before starting it. See
+[Master-Slave Authentication](Master-Slave-Authentication).
 
 ## Systemd
 

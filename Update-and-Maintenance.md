@@ -1,5 +1,23 @@
 # Update and Maintenance
 
+The release history is maintained in the main repository's
+[CHANGELOG](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/dev/CHANGELOG).
+
+## Upgrading To 1.3.0
+
+Version 1.3.0 changes slave authentication and Sitebot's IRC TLS defaults.
+Before restarting upgraded binaries:
+
+1. Configure master/slave mTLS or register a source mask for every slave name.
+2. Add `SLAVE` to the siteop `sitecmd` rule if `etc/permissions.yml` is custom.
+3. Set Sitebot `irc.tls_verify` to `strict`, `custom`, or explicitly
+   `insecure`.
+4. Build and deploy the master and all slaves together.
+5. Restart the master, then the slaves, then Sitebot.
+
+See [Master-Slave Authentication](Master-Slave-Authentication) before
+upgrading an existing distributed site. Unauthenticated slaves are refused.
+
 ## Normal Update
 
 From the repository root:

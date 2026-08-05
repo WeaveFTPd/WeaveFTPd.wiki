@@ -5,11 +5,13 @@ who hold slots while staying under a configured speed floor for too long.
 
 ## What It Can Do
 
-- warn on slow uploads
-- warn on slow downloads
+- monitor slow uploads and downloads without throttling them
 - abort the transfer on the slave first
 - disconnect the FTP session
 - briefly tempban the FTP user after the kick
+
+Slowkick is kick-only. It does not cap transfer speed and does not currently
+emit a separate warning event before the configured grace period expires.
 
 ## Why The Abort Matters
 
@@ -44,5 +46,14 @@ Important config:
 
 ## Notes
 
-Slow warnings and kicks can be routed to staff channels through the sitebot
-announce config. Upload and download thresholds are configured separately.
+Kick events can be routed with `SLOWUPLOADKICK` and `SLOWDOWNLOADKICK` in the
+sitebot announce config. `announce_kick` must be enabled for those events.
+
+The default `min_users_online: 2` means no enforcement occurs with fewer than
+two logged-in FTP sessions. Users, primary groups, paths, and extensions in the
+exclude lists are skipped. Upload and download thresholds are configured
+separately.
+
+On master/slave deployments, slowkick reads live transfer statistics from the
+slaves and aborts the matching slave transfer. Deploy and restart the current
+master and slave binaries together after upgrading this subsystem.
