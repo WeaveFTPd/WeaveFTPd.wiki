@@ -75,6 +75,26 @@ slaves:
 After a slave name has persisted masks, `SITE SLAVE ADDMASK/DELMASK` is
 authoritative and later config changes do not overwrite them.
 
+## TLS Verification Boundaries
+
+TLS encryption and certificate verification are separate protections. An
+`insecure` setting still encrypts traffic, but accepts any certificate and
+therefore does not authenticate the remote peer.
+
+- With `slave.master_ca_cert` configured, a slave verifies the master
+  certificate. With only IP masks, the control connection remains encrypted
+  but does not authenticate the master. A mask authenticates the slave to the
+  master, not the reverse.
+- Active/SSCN `PROT P` FXP and slave-to-slave outbound data connections use a
+  compatibility TLS client that does not verify the peer certificate. The data
+  stays encrypted, but the data peer is not certificate-authenticated. Keep
+  FXP peers trusted.
+- Master/slave control-channel mTLS is independent of the FXP data path and
+  remains the recommended production setup.
+
+WeaveFTPd keeps these legacy compatibility modes for existing sites. New
+deployments should use mTLS for every master/slave control connection.
+
 ## Upgrade Checklist
 
 Before restarting an existing deployment on 1.3.0:

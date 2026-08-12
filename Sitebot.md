@@ -48,7 +48,9 @@ irc:
 
 Use `strict` for a publicly trusted certificate. Use `custom` with
 `tls_ca_cert` for a private IRC CA. Use `insecure` only when certificate
-verification is intentionally disabled.
+verification is intentionally disabled. It keeps the IRC connection encrypted
+but accepts any server certificate, so the IRC server is not authenticated. The
+sitebot logs a startup warning when this compatibility mode is selected.
 
 ## Routing
 
