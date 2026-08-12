@@ -32,7 +32,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/slowkick/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/slowkick/config.yml.dist)
+- [plugins/slowkick/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/slowkick/config.yml.dist)
 
 Important config:
 

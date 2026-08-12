@@ -30,7 +30,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/releaseguard/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/releaseguard/config.yml.dist)
+- [plugins/releaseguard/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/releaseguard/config.yml.dist)
 
 Important config:
 

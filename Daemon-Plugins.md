@@ -28,6 +28,6 @@ Daemon plugins react to master-side events such as `MKDIR`, `UPLOAD`, `DELETE`,
 
 ## Development
 
-See [plugins/README.md](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/README.md)
+See [plugins/README.md](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/README.md)
 for the daemon plugin interface, events, bridge helpers, and registration
 pattern.

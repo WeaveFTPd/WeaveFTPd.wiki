@@ -31,7 +31,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/autonuke/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/autonuke/config.yml.dist)
+- [plugins/autonuke/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/autonuke/config.yml.dist)
 
 Important config areas:
 

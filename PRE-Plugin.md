@@ -24,7 +24,7 @@ This plugin uses the shared affil file:
 
 Its own settings live in:
 
-- [plugins/pre/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/pre/config.yml.dist)
+- [plugins/pre/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/pre/config.yml.dist)
 
 Important config:
 

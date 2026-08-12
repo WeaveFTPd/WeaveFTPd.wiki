@@ -61,7 +61,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/spacekeeper/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/spacekeeper/config.yml.dist)
+- [plugins/spacekeeper/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/spacekeeper/config.yml.dist)
 
 Common rule knobs:
 

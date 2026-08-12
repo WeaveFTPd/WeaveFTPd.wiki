@@ -35,9 +35,9 @@ It reads templates from the configured theme file and routes output by:
 
 Shipped example config lives in:
 
-- [sitebot/etc/config.yml.example](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/etc/config.yml.example)
-- [sitebot/plugins/announce/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/plugins/announce/config.yml.dist)
-- [sitebot/etc/templates/pzsng.theme](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/etc/templates/pzsng.theme)
+- [sitebot/etc/config.yml.example](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/etc/config.yml.example)
+- [sitebot/plugins/announce/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/plugins/announce/config.yml.dist)
+- [sitebot/etc/templates/pzsng.theme](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/etc/templates/pzsng.theme)
 
 Important config:
 

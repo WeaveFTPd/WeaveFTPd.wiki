@@ -25,7 +25,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/tvmaze/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/tvmaze/config.yml.dist)
+- [plugins/tvmaze/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/tvmaze/config.yml.dist)
 
 Important config:
 

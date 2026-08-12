@@ -34,7 +34,7 @@ plugins:
 
 Shipped settings:
 
-- [plugins/request/config.yml.dist](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/plugins/request/config.yml.dist)
+- [plugins/request/config.yml.dist](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/plugins/request/config.yml.dist)
 
 Important config:
 

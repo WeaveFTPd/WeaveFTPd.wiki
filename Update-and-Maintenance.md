@@ -1,7 +1,7 @@
 # Update and Maintenance
 
 The release history is maintained in the main repository's
-[CHANGELOG](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/dev/CHANGELOG).
+[CHANGELOG](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/CHANGELOG).
 
 ## Upgrading To 1.3.0
 

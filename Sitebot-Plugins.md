@@ -38,5 +38,5 @@ commands directly.
 
 ## Development
 
-See [sitebot/plugins/README.md](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/plugins/README.md)
+See [sitebot/plugins/README.md](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/plugins/README.md)
 for the handler interface, output routing, and async plugin pattern.

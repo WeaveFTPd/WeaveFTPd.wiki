@@ -129,33 +129,53 @@ current VFS entry does not already have a stored checksum. Unchanged files with
 preserved checksum state should not be re-CRC'd just because the master was
 restarted.
 
-For slow background VFS cleanup, use the background remerge knobs in the
-`master:` block:
+Recurring remerge work is configured by the master under each slave policy.
+Use separate jobs when normal roots and mounted archive roots need different
+schedules or throttles:
 
 ```yml
-master:
-  background_remerge_interval_seconds: 21600
-  background_remerge_start_delay_seconds: 300
-  background_remerge_stagger_seconds: 60
-  background_remerge_path: "/"
-  background_remerge_roots_only: false
-  background_remerge_skip_busy_slaves: true
+slaves:
+  - name: "LOCAL"
+    remerge:
+      jobs:
+        - name: "site_root"
+          enabled: true
+          interval_seconds: 21600
+          roots: "normal"
+          path: "/"
+          exclude_paths: ["/ARCHiVE"]
+          delay_ms: 10
+          pause_on_active_transfers: 1
+          timeout_seconds: 3600
+          skip_busy_slave: true
+
+        - name: "mounted_roots"
+          enabled: true
+          interval_seconds: 43200
+          roots: "mounted"
+          mount_paths: ["*"]
+          delay_ms: 25
+          pause_on_active_transfers: 1
+          timeout_seconds: 86400
+          skip_busy_slave: true
 ```
 
-Keep `background_remerge_roots_only: false` when the goal is stale VFS cleanup,
-because stale entries are normally inside the tree, not only at the configured
-root level.
+`roots: "normal"` scans `slave.roots`; `roots: "mounted"` scans
+`slave.mounted_roots`. The master owns scheduling and throttling. The removed
+`master.background_remerge_*` and `slave.remerge_*` keys are ignored by current
+WeaveFTPd builds.
 
-On slaves, the low-impact remerge throttles are:
+Manual scans use the same configured jobs:
 
-```yml
-slave:
-  remerge_delay_ms: 10
-  remerge_pause_on_active_transfers: 1
+```ftp
+SITE REMERGE LOCAL
+SITE REMERGE LOCAL mounted_roots /ARCHiVE/BLURAY
+SITE REMERGESTOP LOCAL
 ```
 
-`remerge_delay_ms` sleeps after each streamed directory. `remerge_pause_on_active_transfers`
-pauses the stream while that slave has at least that many active transfers.
+`master.manual_remerge_mode` controls whether a manual scan keeps the slave
+online while it runs. Keep remerge jobs gentle on busy storage by using
+`delay_ms`, `pause_on_active_transfers`, and `skip_busy_slave`.
 
 ## Userfile Limits and Allowances
 

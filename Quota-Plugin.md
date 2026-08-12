@@ -89,7 +89,7 @@ kick `SomeNick` from configured IRC channels.
 
 The shipped example lives at:
 
-- [`sitebot/plugins/quota/config.yml.dist`](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/plugins/quota/config.yml.dist)
+- [`sitebot/plugins/quota/config.yml.dist`](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/plugins/quota/config.yml.dist)
 
 Example:
 
@@ -130,7 +130,7 @@ kick_channels: []
 
 Enable it in:
 
-- [`sitebot/etc/config.yml.example`](https://github.com/Bl4DiEDiEBL4/WeaveFTPd/blob/main/sitebot/etc/config.yml.example)
+- [`sitebot/etc/config.yml.example`](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/etc/config.yml.example)
 
 Example:
 
