@@ -1,10 +1,27 @@
 # Docker
 
-Docker support is optional. Build the images from a local checkout on each
-machine, then run the master, slave, and sitebot containers from those local
-images.
+## Guided install (recommended)
 
-For real installs, start with the deploy pack:
+Use Linux x86_64 with Docker Engine, Compose v2, Bash and Git. The installer
+pulls public images from GHCR without a registry login or a local build.
+
+```bash
+git clone https://github.com/WeaveFTPd/WeaveFTPd.git
+cd WeaveFTPd
+bash docker/setup.sh
+```
+
+Choose **master** for a master and local slave with an optional IRC sitebot.
+Set the public IP, ports, storage path, sections and administrator credentials.
+Use the login source IP the server sees. There is no preset FTP login.
+
+The wizard will not replace existing runtime or environment files.
+See the [Docker quickstart](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/docker/QUICKSTART.md)
+for firewall rules, first login, updates and remote slaves.
+
+## Manual deployment (alternative)
+
+For manual configuration, start from the repository root:
 
 ```bash
 cd docker/deploy
