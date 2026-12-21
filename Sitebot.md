@@ -75,6 +75,45 @@ Modes:
   - briefly holds the visible `NEW`
   - replaces it with a pretime-decorated `NEW` if the lookup arrives in time
 
+## Custom announcements
+
+External scripts can write one JSON event per line to the configured
+`event_fifo`. The built-in announce plugin supports a generic `CUSTOM` event:
+
+- set `type` to `CUSTOM`
+- put the final IRC text in `data.message`
+- optionally set `data.announce_type` for `announce.type_routes`
+- set `path` and `section` if you want normal section/path-based channel routing
+
+See [sitebot plugin examples](https://github.com/WeaveFTPd/WeaveFTPd/blob/main/sitebot/plugins/README.md) for a full JSON and Python example.
+
+## Theme Output
+
+The theme file supports `%b{}` bold, `%cNN{}` mIRC colors, `%u{}` underline,
+and `%{var}` or `%var` variables. `\n` inside a template becomes multiple IRC
+lines.
+
+Request command output has theme keys:
+
+```text
+REQUESTCMD_OK
+REQUESTCMD_LINE
+REQUESTCMD_ERROR
+REQUESTCMD_DENIED
+REQUESTCMD_USAGE
+```
+
+Admin command output has theme keys:
+
+```text
+ADMINCMD_OK
+ADMINCMD_LINE
+ADMINCMD_ERROR
+ADMINCMD_DENIED
+ADMINCMD_BLOCKED
+ADMINCMD_USAGE
+```
+
 ## Reload
 
 The sitebot supports live reload of:

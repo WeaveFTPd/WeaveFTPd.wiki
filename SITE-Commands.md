@@ -2,6 +2,15 @@
 
 WeaveFTPd exposes a broad set of `SITE` commands for user, group, release, and admin workflows.
 
+## Private user mail
+
+Use `SITE MSG` to send a message even when the recipient is offline.
+Use `SITE MAIL` to list messages, `SITE READ` to read one and `SITE DELMSG`
+to delete it. Normal logins show an unread count.
+
+See [Private User Mail](Private-User-Mail) for examples, limits, backups
+and the permissions update required on existing installations.
+
 ## Examples
 
 Common commands include:

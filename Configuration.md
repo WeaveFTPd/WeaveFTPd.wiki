@@ -233,6 +233,30 @@ Some daemon plugins also contribute directory structure, notably:
 
 So plugin config can also create or keep directories alive.
 
+## Section CWD Rules
+
+To show a custom drawbox when users enter a section, create a UTF-8 text file
+under `etc/section-rules/` named after that directory:
+
+```text
+etc/section-rules/TV-720P.txt
+etc/section-rules/MP3.txt
+etc/section-rules/TV-DE.txt
+```
+
+The last example also matches `/FOREIGN/TV-DE`. Rule files support `%S` for
+the section name, `%U` for the FTP username, and `%V` for the daemon version.
+Long lines wrap inside the fixed-width CP437 box. A missing or empty file emits
+nothing. Configure the feature under `zipscript`:
+
+```yaml
+section_rules:
+  cwd: true
+  directory: "etc/section-rules"
+```
+
+Set `cwd: false` to keep the rule files installed without displaying them.
+
 ## Plugin Config Split
 
 Daemon plugins are enabled in the main config:

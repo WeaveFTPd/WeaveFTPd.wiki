@@ -1,10 +1,7 @@
 # WeaveFTPd Wiki
 
-Welcome to the WeaveFTPd wiki.
-
-This wiki is meant to be a cleaner, more navigable companion to the main
-README. It is split into daemon, sitebot, plugin, and operator-facing pages so
-you can find the part you actually need without digging through one long file.
+Start with [Installation and Setup](Installation-and-Setup) for a native build
+or [Docker](Docker) for a container deployment.
 
 ## Start Here
 
@@ -13,10 +10,14 @@ you can find the part you actually need without digging through one long file.
 - [Update and Maintenance](Update-and-Maintenance)
 - [Docker](Docker)
 - [Configuration](Configuration)
+- [Access and Credits](Access-and-Credits)
+- [Storage and Remerge](Storage-and-Remerge)
+- [VFS Sync API](VFS-Sync-API)
 - [Master-Slave Authentication](Master-Slave-Authentication)
 - [Daemon Overview](Daemon-Overview)
 - [Daemon Plugins](Daemon-Plugins)
 - [SITE Commands](SITE-Commands)
+- [Private User Mail](Private-User-Mail)
 - [Sitebot](Sitebot)
 - [Sitebot Plugins](Sitebot-Plugins)
 
